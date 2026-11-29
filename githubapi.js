@@ -6,7 +6,7 @@ async function fetchRecentRepos() {
     repoList.innerHTML = `<p class="small text-muted mb-0">Loading repositories...</p>`;
 
     try {
-        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=3`);
+        const response = await fetch(`https://api.github.com/users/${username}/repos?sort=updated&per_page=4`);
         if (!response.ok) throw new Error('Failed to fetch repositories');
 
         const repos = await response.json();
