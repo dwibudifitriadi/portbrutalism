@@ -4,219 +4,388 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neo Portfolio</title>
+    <title>Dwi Budi Fitri Adi — Neo Portfolio</title>
+
+    <!-- Bootstrap 5 -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Animate.css (https://animate.style/) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap"
-        rel="stylesheet">
+    <!-- Custom CSS -->
     <link rel="stylesheet" href="src/style.css">
 </head>
 
 <body>
-    <div class="container py-4 user-select-none">
-        <div class="row g-4">
-            <div class="col-lg-4 col-md-6">
-                <!-- Profile Section -->
-                <div class="neo-box  p-4 mb-4 profile-section">
-                    <h2 class="mb-3">Hello Everyone 😺 🖐️</h2>
-                    <p class="lead">Have fun traveling through my profile!</p>
-                    <div class="neo-box challenge-card p-3">
-                        <div class="d-flex align-items-center gap-2 ps-10">
-                            <img src="img/avatar.png" class="profile-img" alt="Avatar">
+    <canvas id="drawCanvas"></canvas>
+    <div class="container py-4 py-md-5 user-select-none" style="max-width: 1180px;">
+
+        <!-- Minimalist Top Bar -->
+        <header
+            class="bento-nav d-flex flex-wrap justify-content-between align-items-center mb-4 px-4 py-3 animate__animated animate__fadeInDown">
+            <div class="d-flex align-items-center gap-2">
+                <span class="status-dot"></span>
+                <span class="fw-semibold small">dwibudifitriadi.me</span>
+                <span class="text-muted small d-none d-sm-inline">• Bandung, ID</span>
+            </div>
+            <nav class="d-flex gap-3 gap-md-4 small fw-medium">
+                <a href="#about" class="nav-link-clean">About</a>
+                <a href="#projects" class="nav-link-clean">Projects</a>
+                <a href="#activity" class="nav-link-clean">Activity</a>
+                <a href="#feedback" class="nav-link-clean">Feedback</a>
+            </nav>
+        </header>
+
+        <!-- ROW 1: HERO BENTO (Profile + Bio + Digital Alchemist) -->
+        <section id="about" class="row g-4 mb-4">
+            <!-- Profile Card -->
+            <div class="col-lg-4">
+                <div
+                    class="bento-card p-4 h-100 d-flex flex-column justify-content-between animate__animated animate__fadeInUp delay-1">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <img src="img/avatar.png" class="profile-img" alt="Dwi Budi Fitri Adi">
                             <div>
-                                <h5 class="mb-1">Dwi Budi Fitri Adi</h5>
-                                <p class="mb-0">Front End Developer</p>
-                                <div class="mt-2 social-box d-flex justify-content-between">
-                                    <a href="https://www.github.com/dwibudifitriadi" class="social-icon"><i
-                                            class="fab fa-github"></i></a>
-                                    <a href="https://www.linkedin.com/in/dwibudifitriadi" class="social-icon"><i
-                                            class="fab fa-linkedin"></i></a>
-                                    <a href="https://www.youtube.com/@dwibudifitriadi" class="social-icon"><i
-                                            class="fab fa-youtube"></i></a>
+                                <span class="badge-pill-soft mb-1 d-inline-block">Hello Everyone 😺</span>
+                                <h5 class="mb-0 fw-bold">Dwi Budi Fitri Adi</h5>
+                                <p class="mb-0 small text-muted">Web Dev • UI/UX • Informatics</p>
+                            </div>
+                        </div>
+
+                        <!-- Coding Timer Widget -->
+                        <div class="timer-widget p-3 mb-4">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="small fw-semibold text-uppercase tracking-wide text-muted">Coding Hours
+                                    Today</span>
+                                <i class="fa-solid fa-terminal small text-accent-dark"></i>
+                            </div>
+                            <div id="timer" class="timer">00:00:00</div>
+                        </div>
+
+                        <!-- Certificates -->
+                        <div class="mb-4">
+                            <p class="small fw-semibold text-uppercase tracking-wide text-muted mb-2">Certificates</p>
+                            <div class="d-flex flex-wrap gap-2">
+                                <a href="https://www.sololearn.com/certificates/CC-JIHRLNCP" target="_blank"
+                                    class="chip-link">Java</a>
+                                <a href="https://www.sololearn.com/en/certificates/CC-IVI5RMER" target="_blank"
+                                    class="chip-link">HTML</a>
+                                <a href="https://www.sololearn.com/certificates/CC-JDOTVG0D" target="_blank"
+                                    class="chip-link">JavaScript</a>
+                                <a href="https://www.sololearn.com/certificates/CC-NA8GPMCT" target="_blank"
+                                    class="chip-link">Web Dev</a>
+                                <a href="https://www.sololearn.com/certificates/CC-VIWROPCP" target="_blank"
+                                    class="chip-link">Python</a>
+                                <a href="https://www.sololearn.com/certificates/CC-GK451G1Z" target="_blank"
+                                    class="chip-link">SQL</a>
+                                <a href="https://www.sololearn.com/certificates/CC-G73VDC4I" target="_blank"
+                                    class="chip-link">CSS</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div class="d-flex gap-2 pt-3 border-top border-subtle">
+                        <a href="https://www.github.com/dwibudifitriadi" target="_blank" class="social-btn"
+                            title="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/dwibudifitriadi" target="_blank" class="social-btn"
+                            title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://www.instagram.com/dwibudifitriadi" target="_blank" class="social-btn"
+                            title="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.youtube.com/@dwibudifitriadi" target="_blank" class="social-btn"
+                            title="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bio & Tech Stack Column -->
+            <div class="col-lg-8 d-flex flex-column gap-4">
+                <!-- Editorial Hero Bio -->
+                <div class="bento-card bento-hero p-4 p-md-5 animate__animated animate__fadeInUp delay-2">
+                    <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+                        <span class="badge-highlight">Digital Alchemist ✨</span>
+                        <div class="d-flex gap-2 small text-muted fw-medium">
+                            <span>📚 Academia</span>
+                            <span>•</span>
+                            <span>🌐 24/7 Learner</span>
+                        </div>
+                    </div>
+
+                    <h1 class="display-5 fw-bold mb-3 hero-title">
+                        Where <span class="highlight-underline">Logic</span> Meets Creativity.
+                    </h1>
+
+                    <p class="lead-clean mb-3">
+                        I'm <strong>Dwi Budi Fitri Adi</strong>, an Informatics Engineering student at
+                        <strong>Universitas Teknologi Bandung</strong>. I live at the intersection of technology
+                        and art—equally excited when debugging code, crafting clean neobrutalist interfaces,
+                        or dissecting musical harmonies.
+                    </p>
+                    <p class="text-muted mb-0">
+                        As a structured, fundamentals-first learner, I'm shaping my path toward becoming a
+                        <strong>Web Developer</strong> and <strong>Data Scientist</strong>, while continuing to
+                        grow as a <strong>guitarist</strong>.
+                    </p>
+                </div>
+
+                <!-- Tech & Design Stack Strip -->
+                <div class="bento-card p-4 animate__animated animate__fadeInUp delay-3">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="mb-0 fw-bold"><i class="fa-solid fa-layer-group me-2 text-accent-dark"></i>Core Tech
+                            &amp; Design Stack</h6>
+                        <span class="small text-muted">Full-Stack • Mobile • Infra</span>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">JavaScript</span>
+                        <span class="tech-pill">Java</span>
+                        <span class="tech-pill">React.js</span>
+                        <span class="tech-pill">Vue.js</span>
+                        <span class="tech-pill">Laravel</span>
+                        <span class="tech-pill">Flutter</span>
+                        <span class="tech-pill">Unity AR</span>
+                        <span class="tech-pill">Linux &amp; MikroTik</span>
+                        <span class="tech-pill">ESP32</span>
+                        <span class="tech-pill">Figma &amp; Affinity</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 2: PROJECTS + MILESTONES & BEYOND CODE -->
+        <section id="projects" class="row g-4 mb-4">
+            <!-- Featured Projects -->
+            <div class="col-lg-7">
+                <div class="bento-card p-4 h-100 reveal-on-scroll">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <div>
+                            <h4 class="mb-1 fw-bold">Things I've Built</h4>
+                            <p class="small text-muted mb-0">Learning best by shipping real, tangible projects.</p>
+                        </div>
+                        <span class="icon-circle"><i class="fa-solid fa-rocket"></i></span>
+                    </div>
+
+                    <div class="row g-3 mt-1">
+                        <div class="col-md-6">
+                            <div class="mini-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="mini-icon"><i class="fa-solid fa-vr-cardboard"></i></span>
+                                    <span class="mini-tag">Unity • AR</span>
                                 </div>
+                                <h6 class="fw-bold mb-1">Unity AR Train App</h6>
+                                <p class="small text-muted mb-0">
+                                    Android Augmented Reality app displaying interactive 3D locomotive models with
+                                    touch-swipe rotation and info cards.
+                                </p>
                             </div>
                         </div>
-                        <div class="mt-3 d-flex">
-                            <div id="timer" class="timer"></div>
-                        </div>
-                        <div class="text-muted">Coding Hours Today</div>
-                        
-                    </div>
-                    <center>
-                        <p class="lead">See my certificates here</p>
-                    </center>
-                    <div class="d-flex flex-wrap gap-2 justify-content-center">
 
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <a href="https://www.sololearn.com/certificates/CC-JIHRLNCP">Java</a>
-                            </div>
-                        </div>
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <a href="https://www.sololearn.com/en/certificates/CC-IVI5RMER">HTML</a>
-                            </div>
-                        </div>
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <a href="https://www.sololearn.com/certificates/CC-JDOTVG0D">JavaScript</a>
-                            </div>
-                        </div>
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <a href="https://www.sololearn.com/certificates/CC-NA8GPMCT">Web Dev</a>
-                            </div>
-                        </div>
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <a href="https://www.sololearn.com/certificates/CC-VIWROPCP">Python</a>
-                            </div>
-                        </div>
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <a href="https://www.sololearn.com/certificates/CC-GK451G1Z">SQL</a>
-                            </div>
-                        </div>
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <a href="https://www.sololearn.com/certificates/CC-G73VDC4I">CSS</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-            <div class="col-lg-4 col-md-6">
-                <div class="neo-box p-4 mb-4 profile-section">
-                    <div class="text-md-start">
-                        <h1 class="display-4 fw-bold mb-3">
-                            <span class="d-block">Creating Digital</span>
-                            <span class="d-block">Experiences That</span>
-                            <span class="d-block text-accent">Inspire. ✨</span>
-                        </h1>
-
-                        <p class="lead mb-4">
-                            Comprehensive branding solutions that help fashion,
-                            lifestyle, and luxury brands connect with their target
-                            audience through cutting-edge web experiences.
-                        </p>
-
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="d-flex align-items-center gap-2">
-                                <div class="rating-stars">
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
-                                    <i class="fa-solid fa-star"></i>
+                        <div class="col-md-6">
+                            <div class="mini-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="mini-icon"><i class="fa-solid fa-mobile-screen"></i></span>
+                                    <span class="mini-tag">Flutter • Android</span>
                                 </div>
-                                <span class="fw-bold">I hope you like it</span>
+                                <h6 class="fw-bold mb-1">kampusku &amp; Sticker Manager</h6>
+                                <p class="small text-muted mb-0">
+                                    <em>kampusku</em> Flutter app for interactive daily class schedules, plus a custom
+                                    Android WhatsApp sticker pack CRUD manager.
+                                </p>
                             </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-lg-4 col-md-12">
-                <div class="neo-box p-4 mb-4 profile-section">
-                    <div class="text-md-start">
-                        <h1 class="display-4 fw-bold mb-3">
-                            <span class="d-block">Digital Alchemist</span>
-                        </h1>
 
-                        <p class="lead mb-4">
-                            A student who goes through the motions of conventional society, but always incorporates
-                            technological adventures in every occasion.
-                        </p>
+                        <div class="col-md-6">
+                            <div class="mini-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="mini-icon"><i class="fa-solid fa-file-word"></i></span>
+                                    <span class="mini-tag">Web • Laravel</span>
+                                </div>
+                                <h6 class="fw-bold mb-1">DOCX Automation &amp; Web</h6>
+                                <p class="small text-muted mb-0">
+                                    Neobrutalist web app for automated DOCX letter generation from Excel sheets,
+                                    alongside collaborative Laravel projects.
+                                </p>
+                            </div>
+                        </div>
 
-                        <div class="neo-box rating-box d-inline-block px-3 py-2 mb-2">
-                            <div class="">
-                                <span class="fw-bold">📚 Academia</span>
-                                <span class="fw-bold">🌐 24/7 Learner</span>
-                              </div>
-                        </div>
-                    </div>
-                    
-                </div>
-            </div>
-        </div>
-        <div class="row g-4">
-            <div class="col-lg-12">
-                <div class="row g-4">
-                    <div class="col-lg-8">
-                        <div class="neo-box p-4">
-                            <h4 class="mb-3"><i class="fa-solid fa-chart-line me-2"></i>Recent Activities</h4>
-                            <div class="list-group" id="repoList">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-lg-4">
-                        <div class="">
-                            <!-- Feedback Form -->
-                            <div class="neo-box p-4 mb-4">
-                                <h2 class="mb-3"><i class="fa-solid fa-comment-dots me-2"></i>Give Me Some Feedback</h2>
-                                <form id="feedbackForm">
-                                    <!-- Nama Input -->
-                                    <div class="mb-4">
-                                        <label class="form-label fw-bold">Your name</label>
-                                        <div class="input-group">
-                                            <input type="text" class="form-control neo-input" placeholder="Write your full name"
-                                                required>
-                                            <span class="input-group-text neo-input">
-                                                <i class="fa-solid fa-user"></i>
-                                            </span>
-                                        </div>
-                                    </div>
-        
-                                    <!-- Rating Input -->
-                                    <div class="mb-4">
-                                        <label class="form-label fw-bold">Rate it</label>
-                                        <div class="d-flex gap-2" id="ratingStars">
-                                            <!-- Star akan di-generate dengan JavaScript -->
-                                        </div>
-                                    </div>
-        
-                                    <!-- Komentar Input -->
-                                    <div class="mb-4">
-                                        <label class="form-label fw-bold">Comment</label>
-                                        <textarea class="form-control neo-textarea" rows="4"
-                                            placeholder="Write an interesting comment..." required></textarea>
-                                    </div>
-        
-                                    <!-- Submit Button -->
-                                    <div class="d-flex justify-content-end">
-                                        <button type="submit" class="btn btn-accent">
-                                            <i class="fa-solid fa-paper-plane me-2"></i>Submit Feedback
-                                        </button>
-                                    </div>
-                                </form>
+                        <div class="col-md-6">
+                            <div class="mini-card h-100">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="mini-icon"><i class="fa-solid fa-server"></i></span>
+                                    <span class="mini-tag">IoT • Linux</span>
+                                </div>
+                                <h6 class="fw-bold mb-1">Hardware &amp; Network Labs</h6>
+                                <p class="small text-muted mb-0">
+                                    ESP32-C3 &amp; TFT display prototypes, Ubuntu Server (Bind9 &amp; Apache2)
+                                    deployments, and MikroTik QoS labs.
+                                </p>
                             </div>
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-12 mt-4">
-                    <div class="neo-box p-4">
-                        <h3 class="mb-3"><i class="fa-solid fa-list me-2"></i>List of Feedback</h3>
-                        <div id="feedbackList" class="row g-3"></div>
-                        <div id="pagination" class="pagination mt-3"></div>
+            </div>
+
+            <!-- Milestones & Beyond the Screen -->
+            <div class="col-lg-5 d-flex flex-column gap-4">
+                <div class="bento-card p-4 reveal-on-scroll">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-award me-2 text-accent-dark"></i>Milestones &amp;
+                        Orgs</h5>
+                    <div class="timeline-list d-flex flex-column gap-3">
+                        <div class="timeline-item">
+                            <span class="small fw-bold d-block">Bank Indonesia PIDI DIGDAYA x Hackathon (2026)</span>
+                            <span class="small text-muted">Chairperson of <em>Tim Fingers</em>.</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="small fw-bold d-block">SMKDEV Scholarship Expert Class (2025)</span>
+                            <span class="small text-muted">Python, Prompt Engineering, AI automation &amp; GDG Widyatama
+                                workshops.</span>
+                        </div>
+                        <div class="timeline-item">
+                            <span class="small fw-bold d-block">Campus &amp; Leadership</span>
+                            <span class="small text-muted">Education Div. at <em>UTB English Club</em> (TOEFL Prep
+                                2026), Design &amp; Comms for <em>SIGAP UTB</em>, Secretary of <em>Paskibra</em>
+                                (2022–2024).</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-card p-4 flex-grow-1 reveal-on-scroll">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-guitar me-2 text-accent-dark"></i>Beyond the Screen
+                    </h5>
+                    <p class="small text-muted mb-2">
+                        <strong class="text-dark">Music:</strong> Bass vocalist at the University Student Choir (PSM)
+                        and self-taught acoustic guitarist. I love dissecting <em>Dream Theater</em> progressive metal
+                        as much as Sundanese ethnic arrangements like <em>Tigapagi's Roekmana's Repertoire</em>.
+                    </p>
+                    <p class="small text-muted mb-0">
+                        <strong class="text-dark">Creative &amp; Leisure:</strong> Writing reflective prose &amp; poetry
+                        on Medium, DSLR photography, and unwinding with <em>Minecraft</em>, <em>Mobile Legends</em>,
+                        <em>eFootball</em>, or <em>Minesweeper</em>.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 3: GITHUB ACTIVITIES & FEEDBACK FORM -->
+        <section id="activity" class="row g-4 mb-4">
+            <div class="col-lg-8">
+                <div class="bento-card p-4 h-100 reveal-on-scroll">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0 fw-bold"><i class="fa-brands fa-github me-2"></i>Recent Activities</h4>
+                        <span class="badge-pill-soft">Live from GitHub</span>
+                    </div>
+                    <div class="list-group list-group-clean" id="repoList">
+                        <!-- Populated by githubapi.js -->
                     </div>
                 </div>
             </div>
-        </div>
+
+            <div class="col-lg-4" id="feedback">
+                <div class="bento-card p-4 h-100 reveal-on-scroll">
+                    <h4 class="mb-1 fw-bold">Say Hello</h4>
+                    <p class="small text-muted mb-4">Leave a note or rate this portfolio.</p>
+
+                    <form id="feedbackForm">
+                        <!-- Nama Input -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Your name</label>
+                            <div class="input-group">
+                                <input type="text" class="form-control neo-input" placeholder="Write your full name"
+                                    required>
+                                <span class="input-group-text neo-input-icon">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Rating Input -->
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Rate it</label>
+                            <div class="d-flex gap-2" id="ratingStars">
+                                <!-- Generated by form.js -->
+                            </div>
+                        </div>
+
+                        <!-- Komentar Input -->
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold">Comment</label>
+                            <textarea class="form-control neo-textarea" rows="3"
+                                placeholder="Write something interesting..." required></textarea>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-accent w-100">
+                            <i class="fa-solid fa-paper-plane me-2"></i>Submit Feedback
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROW 4: LIST OF FEEDBACK -->
+        <section class="row g-4">
+            <div class="col-12">
+                <div class="bento-card p-4 reveal-on-scroll">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h4 class="mb-0 fw-bold"><i class="fa-regular fa-comments me-2"></i>Guestbook &amp; Feedback
+                        </h4>
+                    </div>
+                    <div id="feedbackList" class="row g-3"></div>
+                    <div id="pagination" class="pagination mt-4"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Footer -->
+        <footer class="text-center mt-5 pb-3 small text-muted">
+            Crafted with logic &amp; art by <strong>Dwi Budi Fitri Adi</strong>
+        </footer>
+    </div>
+    <!-- Ubah class animate__fadeInUp menjadi animate__fadeIn -->
+    <div class="draw-toolbar animate__animated animate__fadeIn" aria-label="Alat Corat-Coret">
+        <button type="button" class="draw-btn color-red" data-color="#E04F45" title="Kuas Merah"
+            aria-label="Kuas Merah"></button>
+        <button type="button" class="draw-btn color-green" data-color="#55BA5D" title="Kuas Hijau"
+            aria-label="Kuas Hijau"></button>
+        <button type="button" class="draw-btn color-blue" data-color="#4474E8" title="Kuas Biru"
+            aria-label="Kuas Biru"></button>
+        <button type="button" id="clearCanvasBtn" class="draw-btn btn-clear" title="Hapus Coretan"
+            aria-label="Hapus Coretan">
+            <i class="fa-regular fa-trash-can"></i>
+        </button>
     </div>
 
+    <!-- Scripts -->
+    <script src="draw.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
     <script src="githubapi.js"></script>
     <script src="form.js"></script>
     <script src="sheet.js"></script>
+
+    <!-- Scroll-Reveal Trigger for Animate.css -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("animate__animated", "animate__fadeInUp", "is-visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll(".reveal-on-scroll").forEach((el) => observer.observe(el));
+        });
+    </script>
 </body>
 
 </html>
-
